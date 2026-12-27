@@ -67,7 +67,7 @@ export default defineConfig({
 				},
 				{
 					label: 'Docs Syntax Reference',
-					autogenerate: { directory: 'reference' },
+					items: [{ autogenerate: { directory: 'reference' } }],
 				},
 				{
 					label: 'Documenting Code Changes',
@@ -99,11 +99,11 @@ export default defineConfig({
 				},
 				{
 					label: 'Roles',
-					autogenerate: { directory: 'roles' },
+					items: [{ autogenerate: { directory: 'roles' } }],
 				},
 				{
 					label: 'Reviewers',
-					autogenerate: { directory: 'reviewers' },
+					items: [{ autogenerate: { directory: 'reviewers' } }],
 				},
 
 			],

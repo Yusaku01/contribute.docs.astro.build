@@ -2,22 +2,14 @@ import { getCollection } from 'astro:content';
 import { OGImageRoute } from 'astro-og-canvas';
 import { fetchBrandFont } from './_fetchFont';
 
-type OGImageOptions = Awaited<ReturnType<Parameters<typeof OGImageRoute>[0]['getImageOptions']>>;
-
 const brandFont = await fetchBrandFont();
 
-/** Paths for all of our Markdown content we want to generate OG images for. */
-const paths = await getCollection('docs');
-
-/** An object mapping file paths to file metadata. */
-const pages = Object.fromEntries(paths.map(({ id, slug, data }) => [id, { data, slug }]));
+const entries = await getCollection('docs');
+const pages = Object.fromEntries(entries.map(({ id, data }) => [id, data]));
 
 export const { getStaticPaths, GET } = await OGImageRoute({
-  param: 'path',
-
   pages,
-
-  getImageOptions: async (_, { data, slug }: (typeof pages)[string]): Promise<OGImageOptions> => {
+  getImageOptions: (_, data) => {
     return {
       title: data.title,
       description: data.description,
